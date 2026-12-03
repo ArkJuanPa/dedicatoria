@@ -6,18 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="css/main.css" />
     <link rel="icon" href="img/flowers.png" type="image/x-icon" />
-    <title>Flores para Mariana</title>
+    <title>Flores para Sirley</title>
   </head>
   <body class="container">
-    <audio autoplay loop preload="auto" style="display: none;">
-      <source src="sound/ChristianBasso&HaienQiu-Flowers.mp3" type="audio/mpeg">
-      Tu navegador no soporta el elemento de audio.
-    </audio>
-    <div id="lyrics">
-     
-    </div>
-    <h1 class="titulo">Mariana<br><br>
-      "Quería regalarte algo bonito hoy. Como estas flores que crecen tranquilas y hermosas, espero que este pequeño detalle te haga sonreír y alegre tu día."</h1>
+    <audio id="cancion" autoplay preload="auto" src="sound/T%C3%BA%20Y%20Yo%20-%20La%20Misma%20Gente%20Lyric%20Video.mp3#t=114"></audio>
+    <section class="titulo" aria-labelledby="dedicatoria">
+      <h1 id="dedicatoria">Sirley, amor de mi vida</h1>
+      <p>Me encanta cómo contigo hasta un día cualquiera termina siendo un recuerdo bonito. Amo tu risa, tus abrazos y esa manera tan tuya de hacerme sentir en casa.</p>
+      <p>Si pudiera pedir un deseo, pediría más días a tu lado. Te amo, mi vida. Estas flores son para ti.</p>
+      <button id="musica" class="musica" type="button" hidden>Reproducir «Tú y yo»</button>
+      <a class="musica" href="https://www.youtube.com/watch?v=pf7_auXRrYE&amp;t=114s" target="_blank" rel="noopener">Ver el video con letra</a>
+    </section>
+    <p id="letra" class="letra" hidden></p>
   
     <div class="night"></div>
     <div class="flowers">
@@ -329,30 +329,6 @@
         </div>
       </div>
     </div>
-    <script>
-  // Script para manejar el audio
-  document.addEventListener('DOMContentLoaded', function() {
-    const audio = document.querySelector('audio');
-    
-    // Intentar reproducir el audio automáticamente
-    const playAudio = () => {
-        audio.play().catch(e => {
-            console.log('Autoplay bloqueado, se requiere interacción del usuario');
-        });
-    };
-    
-    // Intentar reproducir inmediatamente
-    playAudio();
-    
-    // Si falla el autoplay, reproducir en el primer clic
-    document.addEventListener('click', function() {
-        playAudio();
-    }, { once: true });
-  
-    // Manejar la visibilidad del audio (oculto por CSS)
-    audio.style.display = 'none';
-  });
-  </script>
     <script src="anim.js"></script>
     <script src="main.js"></script>
   </body>
