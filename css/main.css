@@ -20,6 +20,42 @@ body {
   perspective: 1000px;
 }
 
+.portada {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-content: center;
+  justify-items: center;
+  padding: 1rem;
+  background: var(--dark-color);
+  color: #fff;
+  text-align: center;
+  z-index: 12;
+}
+.mostrar-portada .portada {
+  display: grid;
+}
+.mostrar-portada :is(.titulo, .letra, .flowers, .night) {
+  display: none;
+}
+.portada h1 {
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  text-shadow: 0 0 1rem #39c6d6;
+}
+.portada p {
+  font-size: clamp(1.2rem, 4vw, 1.7rem);
+}
+.portada button {
+  margin-top: 1.25rem;
+  padding: 0.65rem 1.25rem;
+  border: 0;
+  border-radius: 2rem;
+  background: #0a2be9;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
 .titulo {
   position: absolute;
   top: 10%;

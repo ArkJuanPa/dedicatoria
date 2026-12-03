@@ -4,14 +4,24 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="css/main.css?v=4" />
+    <link rel="stylesheet" href="css/main.css?v=6" />
     <link rel="icon" href="img/flowers.png" type="image/x-icon" />
     <title>Flores para Sirley</title>
   </head>
   <body>
-    <audio id="cancion" autoplay preload="auto" src="sound/T%C3%BA%20Y%20Yo%20-%20La%20Misma%20Gente%20Lyric%20Video.mp3#t=114"></audio>
+    <script>
+      if (new URLSearchParams(location.search).has("inicio")) {
+        document.body.classList.add("mostrar-portada");
+      }
+    </script>
+    <section class="portada" aria-labelledby="saludo">
+      <h1 id="saludo">Hola, Sirley</h1>
+      <p>Para ti, amor de mi vida.</p>
+      <button id="abrir-sorpresa" type="button">Abre tu sorpresa</button>
+    </section>
+    <audio id="cancion" preload="auto" src="sound/T%C3%BA%20Y%20Yo%20-%20La%20Misma%20Gente%20Lyric%20Video.mp3#t=114"></audio>
     <section class="titulo" aria-labelledby="dedicatoria">
-      <h1 id="dedicatoria">Sirley, amor de mi vida</h1>
+      <h1 id="dedicatoria" tabindex="-1">Sirley, amor de mi vida</h1>
       <p>Me encanta cómo contigo hasta un día cualquiera termina siendo un recuerdo bonito. Amo tu risa, tus abrazos y esa manera tan tuya de hacerme sentir en casa.</p>
       <p>Si pudiera pedir un deseo, pediría más días a tu lado. Te amo, mi vida. Estas flores son para ti.</p>
     </section>
@@ -327,6 +337,6 @@
         </div>
       </div>
     </div>
-    <script src="main.js?v=5"></script>
+    <script src="main.js?v=6"></script>
   </body>
 </html>

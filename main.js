@@ -1,5 +1,6 @@
 const audio = document.querySelector("#cancion");
 const lyrics = document.querySelector("#letra");
+const openButton = document.querySelector("#abrir-sorpresa");
 const startTime = 114;
 
 // La referencia del coro entra en 121.47 s y el MP3 lo reproduce desde 114 s.
@@ -90,6 +91,19 @@ audio.addEventListener("seeked", updateLyrics);
 audio.addEventListener("play", updateLyrics);
 audio.addEventListener("ended", playSong);
 
+if (document.body.classList.contains("mostrar-portada")) {
+  openButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    document.body.classList.remove("mostrar-portada");
+    document.querySelector("#dedicatoria").focus();
+    playSong();
+  }, { once: true });
+} else {
+  audio.autoplay = true;
+  playSong();
+}
+
 document.addEventListener("click", () => {
+  if (document.body.classList.contains("mostrar-portada")) return;
   if (audio.paused && !audio.error && !(audio.duration <= startTime)) playSong();
 });
