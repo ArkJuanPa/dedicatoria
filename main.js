@@ -1,5 +1,4 @@
 const audio = document.querySelector("#cancion");
-const musicButton = document.querySelector("#musica");
 const lyrics = document.querySelector("#letra");
 const startTime = 114;
 
@@ -67,17 +66,12 @@ function updateLyrics() {
   lyrics.hidden = !text;
 }
 
-function hideMusicButton() {
-  musicButton.hidden = true;
-  lyrics.hidden = true;
-}
-
 function playSong() {
   if (audio.currentTime < startTime || audio.ended) {
     audio.currentTime = startTime;
   }
   audio.play().catch(() => {
-    if (audio.error) hideMusicButton();
+    if (audio.error) updateLyrics();
   });
 }
 
@@ -85,30 +79,18 @@ audio.addEventListener("loadedmetadata", () => {
   if (audio.duration <= startTime) {
     audio.autoplay = false;
     audio.pause();
-    hideMusicButton();
     return;
   }
 
   audio.currentTime = startTime;
-  musicButton.hidden = false;
 });
 
-audio.addEventListener("error", hideMusicButton);
+audio.addEventListener("error", updateLyrics);
 audio.addEventListener("timeupdate", updateLyrics);
 audio.addEventListener("seeked", updateLyrics);
-audio.addEventListener("play", () => {
-  musicButton.textContent = "Pausar «Tú y yo»";
-  updateLyrics();
-});
-audio.addEventListener("pause", () => {
-  musicButton.textContent = "Reproducir «Tú y yo»";
-});
+audio.addEventListener("play", updateLyrics);
 audio.addEventListener("ended", playSong);
 
-musicButton.addEventListener("click", () => {
-  if (audio.paused) {
-    playSong();
-  } else {
-    audio.pause();
-  }
+document.addEventListener("click", () => {
+  if (audio.paused && !audio.error && !(audio.duration <= startTime)) playSong();
 });
