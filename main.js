@@ -4,6 +4,7 @@ const startTime = 114;
 
 // La referencia del coro entra en 121.47 s y el MP3 lo reproduce desde 114 s.
 const lyricsOffset = 121.47 - startTime;
+const lyricsDelay = 0.6;
 const lines = [
   [121.47, "Gloria, si tú sabes que te quiero"],
   [125.37, "Que sin ti, mi amor, me muero"],
@@ -56,7 +57,7 @@ const lines = [
 ];
 
 function updateLyrics() {
-  const time = audio.currentTime + lyricsOffset;
+  const time = audio.currentTime + lyricsOffset - lyricsDelay;
   const line = lines.findLast(([start]) => start <= time);
   const text = line && time < line[0] + 5 && !audio.error ? line[1] : "";
 
