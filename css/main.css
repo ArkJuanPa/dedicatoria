@@ -26,6 +26,7 @@ body {
   right: 5%;
   width: 40%;
   font-family: "Arial Narrow", Arial, sans-serif;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
   color: rgb(255, 255, 255);
   font-weight: bold;
   line-height: 1.5;
@@ -34,7 +35,7 @@ body {
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 .titulo h1 {
-  font-size: clamp(1.45rem, 3.5vw, 2.5rem);
+  font-size: clamp(1.8rem, 4vw, 3rem);
   line-height: 1.15;
   margin-bottom: 0.6rem;
 }
@@ -46,14 +47,13 @@ body {
   bottom: max(1.25rem, env(safe-area-inset-bottom));
   inset-inline: 1rem;
   width: fit-content;
-  max-width: min(56rem, calc(100% - 2rem));
+  max-width: min(42rem, calc(100% - 2rem));
   margin-inline: auto;
   padding: 0.5rem 0.85rem;
   border-radius: 0.75rem;
   background: rgba(0, 15, 18, 0.88);
   color: #fff;
-  font-size: clamp(1.45rem, 4.5vw, 2.5rem);
-  font-weight: bold;
+  font-size: clamp(1rem, 2.4vw, 1.4rem);
   line-height: 1.4;
   text-align: center;
   z-index: 11;
@@ -95,7 +95,6 @@ body {
     width: 80%;
     top: 5%;
     right: 10%;
-    font-size: 0.9em;
     text-align: center;
   }
 }

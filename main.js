@@ -2,11 +2,9 @@ const audio = document.querySelector("#cancion");
 const lyrics = document.querySelector("#letra");
 const startTime = 114;
 
-// Los tiempos son segundos absolutos del MP3.
+// La referencia del coro entra en 121.47 s y el MP3 lo reproduce desde 114 s.
+const lyricsOffset = 121.47 - startTime;
 const lines = [
-  [112.15, "Siento ansias de besarte (Gloria)"],
-  [114.64, "Y en mis brazos amarrarte (Gloria)"],
-  [117.25, "Y gritarte que eres mía"],
   [121.47, "Gloria, si tú sabes que te quiero"],
   [125.37, "Que sin ti, mi amor, me muero"],
   [127.94, "Nunca dudes que te amo"],
@@ -58,7 +56,7 @@ const lines = [
 ];
 
 function updateLyrics() {
-  const time = audio.currentTime;
+  const time = audio.currentTime + lyricsOffset;
   const line = lines.findLast(([start]) => start <= time);
   const text = line && time < line[0] + 5 && !audio.error ? line[1] : "";
 
